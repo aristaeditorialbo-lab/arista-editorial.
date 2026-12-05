@@ -799,7 +799,55 @@
         </div>
       `).join("");
     }
+    
+     function renderConvocatorias() {
+      const grid = document.getElementById("convocatorias-grid");
+      if (!grid) return;
 
+      const convocatorias = [
+        {
+          etiqueta: "Convocatoria Abierta",
+          titulo: "Convocatoria de Artículos — Revista UMBRAL N.º 01",
+          vigencia: "Recepción abierta — 2027",
+          descripcion: "Envía tu propuesta o revisa las bases completas de participación para la edición UMBRAL de Arista Editorial Bolivia.",
+          imagen: "img/convocatoria-umbral.jpg",
+          pdf: "bases-convocatoria-umbral.pdf",
+          botonTexto: "Ver bases en PDF"
+        }
+      ];
+
+      grid.innerHTML = convocatorias.map(conv => `
+        <article class="bg-lead border border-slateLead p-7 flex flex-col justify-between gold-border-glow transition-all duration-300">
+          <div>
+            ${conv.imagen ? `
+              <div class="w-full h-72 bg-obsidian/80 border border-slateLead/70 mb-5 flex items-center justify-center overflow-hidden p-2">
+                <img 
+                  src="${conv.imagen}" 
+                  alt="${conv.titulo}" 
+                  onerror="this.parentElement.style.display='none'"
+                  class="max-h-full w-auto object-contain"
+                />
+              </div>
+            ` : ""}
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 bg-gold/10 text-gold text-xs uppercase tracking-wider font-semibold">${conv.etiqueta}</span>
+              <span class="text-xs text-gray-400">${conv.vigencia}</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white mb-3 leading-snug">${conv.titulo}</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">${conv.descripcion}</p>
+          </div>
+          <div class="pt-4 border-t border-slateLead/80 flex items-center justify-between gap-4">
+            <a href="mailto:arista.editorial.bo@gmail.com?subject=Convocatoria%20UMBRAL%20N.01" class="text-xs uppercase tracking-wider text-gray-300 hover:text-gold transition-colors">
+              Enviar por correo
+            </a>
+            <a href="${conv.pdf}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-gold hover:text-gold-light text-xs uppercase tracking-wider font-semibold">
+              ${conv.botonTexto} <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+    
     function abrirArticulo(index) {
       const art = datosBlog.articulos[index];
       if (!art) return;
@@ -866,6 +914,7 @@
     renderArticulos();
     renderDossiers();
     renderAutores();
+    renderConvocatorias();
     lucide.createIcons();
   </script>
 </body>
